@@ -4,7 +4,8 @@ import com.servicehub.servicehub_api.model.Provider;
 import com.servicehub.servicehub_api.repository.ProviderRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.web.util.HtmlUtils;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import java.util.List;
 import java.util.Optional;
 import java.util.Map;
@@ -28,6 +29,9 @@ public class ProviderService {
 
     public List<Provider> listar() {
         return providerRepository.findAll();
+    }
+    public Page<Provider> listarPaginado(Pageable pageable) {
+        return providerRepository.findAll(pageable);
     }
 
     public Optional<Provider> buscarPorId(Long id) {
@@ -83,5 +87,7 @@ public class ProviderService {
             provider.setPhone(provider.getPhone().trim());
         }
     }
+
+
 
 }

@@ -13,7 +13,9 @@ import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import java.util.List;
 import java.util.Map;
 
@@ -75,6 +77,12 @@ public class ProviderController {
     public ResponseEntity<List<Provider>> listar() {
 
         return ResponseEntity.ok(providerService.listar());
+    }
+
+    @GetMapping("/paginado")
+    public Page<Provider> listarPaginado(
+            @PageableDefault(size = 10, sort = "name") Pageable pageable) {
+        return providerService.listarPaginado(pageable);
     }
 
     @PreAuthorize("isAuthenticated")
@@ -201,4 +209,6 @@ public class ProviderController {
         providerService.deletar(id);
         return ResponseEntity.noContent().build();
     }
+
+
 }
