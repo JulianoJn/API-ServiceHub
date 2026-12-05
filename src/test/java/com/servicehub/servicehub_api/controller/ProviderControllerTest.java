@@ -72,6 +72,6 @@ class ProviderControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json))
                 .andExpect(status().isBadRequest()) // Confere se deu erro 400
-                .andExpect(jsonPath("$.erros").exists()); // Confere se o GlobalExceptionHandler jogou "erros" na tela
+                .andExpect(jsonPath("$.errors").exists()); // Confere se o GlobalExceptionHandler jogou "erros" na tela
     }
 }
