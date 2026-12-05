@@ -60,22 +60,20 @@ public class SecurityConfig {
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(ex -> ex
-                        // 401 Unauthorized em ProblemDetail (RFC 9457)
                         .authenticationEntryPoint((request, response, authException) -> {
                             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
                             response.setContentType(MediaType.APPLICATION_PROBLEM_JSON_VALUE);
                             response.setCharacterEncoding("UTF-8");
                             response.getWriter().write("""
-                                    {"type":"about:blank","title":"Unauthorized","status":401,"detail":"Autenticação necessária para acessar este recurso."}
+                                    {"type":"urn:servicehub:problem:unauthorized","title":"Não autorizado","status":401,"detail":"Autenticação necessária para acessar este recurso."}
                                     """);
                         })
-                        // 403 Forbidden em ProblemDetail (RFC 9457)
                         .accessDeniedHandler((request, response, accessDeniedException) -> {
                             response.setStatus(HttpServletResponse.SC_FORBIDDEN);
                             response.setContentType(MediaType.APPLICATION_PROBLEM_JSON_VALUE);
                             response.setCharacterEncoding("UTF-8");
                             response.getWriter().write("""
-                                    {"type":"about:blank","title":"Forbidden","status":403,"detail":"Você não tem permissão para acessar este recurso."}
+                                    {"type":"urn:servicehub:problem:forbidden","title":"Acesso negado","status":403,"detail":"Você não tem permissão para acessar este recurso."}
                                     """);
                         })
                 )
